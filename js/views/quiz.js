@@ -3,7 +3,7 @@ import { h, icon, svgNode, openSheet, toast } from '../ui.js';
 import { questionMedia } from '../media.js';
 import { C, idx, recordAnswer, isCorrect, makeExam, recordExam, markPlanDone, pickQuestions } from '../engine.js';
 import { state, save } from '../store.js';
-import { go, setTabs, setAssistantContext } from '../main.js';
+import { go, setTabs, setAssistantContext, openAssistant } from '../main.js';
 
 const LETTERS = ['A', 'B', 'C', 'D'];
 const MODE_LABEL = {
@@ -101,6 +101,7 @@ export function practiceView(mode, arg, n, opts = {}) {
       const fav = !!state.favs[q.id];
       body.append(h('div', { class: 'row', style: { marginTop: '12px', flexWrap: 'wrap' } },
         lesson ? h('a', { class: 'btn soft', href: `#/lecon/${lesson.id}` }, icon('lesson'), 'Revoir la leçon') : null,
+        C.meta?.assistantUrl ? h('button', { class: 'btn soft', onclick: () => openAssistant({ q, picked: picked.slice() }) }, icon('chat'), 'Demander à l’assistant') : null,
         h('button', { class: 'iconbtn' + (fav ? ' on' : ''), 'aria-label': fav ? 'Retirer des favoris' : 'Ajouter aux favoris', onclick: () => { if (fav) delete state.favs[q.id]; else state.favs[q.id] = true; save('favs'); toast(fav ? 'Retirée des favoris' : 'Ajoutée aux favoris'); render(); } }, icon('star'))));
       body.append(h('div', { class: 'qfoot' }, h('button', { class: 'btn block', onclick: next }, i + 1 < list.length ? 'Question suivante' : 'Voir mon bilan')));
     }

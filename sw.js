@@ -1,5 +1,5 @@
 // Mode hors connexion : tous les fichiers de l'appli sont gardés sur le téléphone. Fichier généré par tools/build.py.
-const CACHE = 'feu-vert-73f7a0cc8f';
+const CACHE = 'feu-vert-4d9f312ac3';
 const FILES = ["./", "index.html", "manifest.webmanifest", "css/app.css", "data/content.json", "js/engine.js", "js/main.js", "js/media.js", "js/store.js", "js/ui.js", "js/views/cours.js", "js/views/examens.js", "js/views/home.js", "js/views/profil.js", "js/views/quiz.js", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => {

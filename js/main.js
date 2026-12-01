@@ -36,10 +36,10 @@ export function applyTheme() {
 // ---------- Assistant (page Claude séparée) ----------
 let ctx = null;           // question corrigée affichée à l'écran
 let fabAllowed = true;
-const fab = h('button', { class: 'fab', hidden: true, onclick: () => openAssistant(ctx) }, icon('chat'), 'Assistant');
+const fab = h('button', { class: 'fab', hidden: true, 'aria-label': 'Assistant : poser une question', title: 'Assistant', onclick: () => openAssistant(ctx) }, icon('chat'));
 document.body.append(fab);
 function renderFab() { fab.hidden = !(C.meta?.assistantUrl && fabAllowed); document.body.classList.toggle('has-fab', !fab.hidden); }
-export function setAssistantContext(q, picked) { ctx = q && picked ? { q, picked } : null; fabAllowed = !(q && !picked); renderFab(); }
+export function setAssistantContext(q, picked) { ctx = q && picked ? { q, picked } : null; fabAllowed = !q; renderFab(); }   // pendant une question, l'assistant passe par le bouton de la correction
 
 function questionText(q, picked) {
   const L = ['A', 'B', 'C', 'D'];
