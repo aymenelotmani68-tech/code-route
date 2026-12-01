@@ -37,6 +37,21 @@ function AB6(x = 60, y = 60, r = 50, fin = false) {
 const discA = (x = 60, y = 60, r = 50) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${WHITE}" stroke="#bbb" stroke-width="1.5"/><text x="${x}" y="${y + r * .42}" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="${r * 1.25}" fill="${RED}">A</text>`;
 const noEntry = (x = 60, y = 60, r = 50) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${RED}" stroke="${WHITE}" stroke-width="3"/><rect x="${x - r * .7}" y="${y - r * .15}" width="${r * 1.4}" height="${r * .3}" fill="${WHITE}"/>`;
 
+// ---------- Panneaux supplémentaires (pictogrammes simplifiés, dessinés pour l'appli) ----------
+const DT = (inner) => tri(60, 62, 104, false, `<g fill="none" stroke="${INK}" stroke-width="6.5" stroke-linecap="butt" stroke-linejoin="round">${inner}</g>`);
+const DTF = (inner) => tri(60, 62, 104, false, inner);
+const ring = (fill, border, w = 12) => `<circle cx="60" cy="60" r="52" fill="${WHITE}" stroke="#ccd" stroke-width="1"/><circle cx="60" cy="60" r="${52 - w / 2}" fill="${fill}" stroke="${border}" stroke-width="${w}"/>`;
+const ban = (inner, fill = WHITE) => ring(fill, RED) + inner;
+const finSign = (inner) => `<circle cx="60" cy="60" r="52" fill="${WHITE}" stroke="${INK}" stroke-width="2.5"/>${inner}<g stroke="${INK}" stroke-width="2.6"><line x1="22" y1="86" x2="86" y2="22"/><line x1="28" y1="92" x2="92" y2="28"/><line x1="34" y1="98" x2="98" y2="34"/></g>`;
+const blueDisc = (inner) => `<circle cx="60" cy="60" r="52" fill="${WHITE}" stroke="#ccd" stroke-width="1"/><circle cx="60" cy="60" r="49" fill="${BLUE}"/>${inner}`;
+const blueSq = (inner) => `<rect x="8" y="8" width="104" height="104" rx="8" fill="${WHITE}" stroke="#ccd" stroke-width="1"/><rect x="13" y="13" width="94" height="94" rx="5" fill="${BLUE}"/>${inner}`;
+const head = (x, y, dir, c = INK, sz = 9) => { const d = { up: `${x},${y - sz} ${x - sz},${y + sz * .3} ${x + sz},${y + sz * .3}`, down: `${x},${y + sz} ${x - sz},${y - sz * .3} ${x + sz},${y - sz * .3}`, left: `${x - sz},${y} ${x + sz * .3},${y - sz} ${x + sz * .3},${y + sz}`, right: `${x + sz},${y} ${x - sz * .3},${y - sz} ${x - sz * .3},${y + sz}` }[dir]; return `<polygon points="${d}" fill="${c}"/>`; };
+const frontCar = (x, y, c) => `<g transform="translate(${x} ${y})"><path d="M-13 9 V0 L-8 -10 H8 L13 0 V9 Z" fill="${c}"/><rect x="-13" y="9" width="6" height="5" fill="${c}"/><rect x="7" y="9" width="6" height="5" fill="${c}"/><rect x="-6" y="-7" width="12" height="6" fill="${WHITE}" opacity=".85"/></g>`;
+const walker = (x, y, k = 1, c = INK) => `<g transform="translate(${x} ${y}) scale(${k})" stroke="${c}" stroke-width="3.4" stroke-linecap="round" fill="none"><circle cx="2" cy="-17" r="3.6" fill="${c}" stroke="none"/><line x1="1" y1="-12" x2="-2" y2="0"/><line x1="-2" y1="0" x2="-7" y2="11"/><line x1="-2" y1="0" x2="5" y2="10"/><line x1="0" y1="-9" x2="-7" y2="-3"/><line x1="0" y1="-9" x2="7" y2="-4"/></g>`;
+const bike = (x, y, c = INK, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})" fill="none" stroke="${c}" stroke-width="2.6"><circle cx="-11" cy="4" r="7"/><circle cx="11" cy="4" r="7"/><path d="M-11 4 L-3 -7 L7 -7 L11 4 M-3 -7 L0 4 L7 -7 M-5 -10 H0 M5 -11 L7 -7"/></g>`;
+const lightBox = (on, blink = false) => { const col = { r: RED, o: '#f0a400', v: '#21a35a' }; const dim = { r: '#4a2426', o: '#4a3b1f', v: '#1d3a2a' }; const c = k => on === k ? col[k] : dim[k];
+  return `<rect x="40" y="6" width="40" height="108" rx="10" fill="#1b1f24"/><circle cx="60" cy="27" r="12" fill="${c('r')}"/><circle cx="60" cy="60" r="12" fill="${c('o')}"/><circle cx="60" cy="93" r="12" fill="${c('v')}"/>${blink ? `<g stroke="#f0a400" stroke-width="3" stroke-linecap="round"><line x1="22" y1="60" x2="32" y2="60"/><line x1="88" y1="60" x2="98" y2="60"/><line x1="26" y1="46" x2="34" y2="51"/><line x1="94" y1="46" x2="86" y2="51"/><line x1="26" y1="74" x2="34" y2="69"/><line x1="94" y1="74" x2="86" y2="69"/></g>` : ''}`; };
+
 // ---------- Éléments de scène vue du dessus ----------
 const car = (x, y, rot, color, label = '') => `<g transform="translate(${x} ${y}) rotate(${rot})">
   <rect x="-11" y="-20" width="22" height="40" rx="6" fill="${color}" stroke="rgba(0,0,0,.35)" stroke-width="1"/>
@@ -100,6 +115,12 @@ const SCENES = {
     ${label(250, 85, 'Pause', 22, BLUE)}${label(250, 112, 'toutes les 2 h', 16)}${label(250, 136, '10 à 20 minutes', 16)}`),
   'ceinture': () => wrap(360, 200, `<rect width="360" height="200" fill="#eef2f6"/><circle cx="180" cy="60" r="22" fill="#f2b33d"/><path d="M135 190 q0 -90 45 -100 q45 10 45 100 z" fill="${BLUE}"/>
     <line x1="150" y1="95" x2="215" y2="185" stroke="#222" stroke-width="12" stroke-linecap="round"/><line x1="140" y1="160" x2="222" y2="160" stroke="#222" stroke-width="12" stroke-linecap="round"/>`),
+  'ligne-continue': () => wrap(360, 180, `<rect width="360" height="180" fill="${GRASS}"/><rect x="0" y="40" width="360" height="100" fill="${ROAD}"/><line x1="0" y1="90" x2="360" y2="90" stroke="${WHITE}" stroke-width="4"/>${car(90, 115, 90, BLUE, '')}${car(250, 65, -90, '#7a8796')}${label(180, 165, 'Ligne continue : ni franchir, ni chevaucher', 14)}`),
+  'ligne-mixte': () => wrap(360, 180, `<rect width="360" height="180" fill="${GRASS}"/><rect x="0" y="40" width="360" height="100" fill="${ROAD}"/><line x1="0" y1="86" x2="360" y2="86" stroke="${WHITE}" stroke-width="4"/><line x1="0" y1="94" x2="360" y2="94" stroke="${WHITE}" stroke-width="4" stroke-dasharray="20 14"/>${car(90, 117, 90, BLUE, '')}${label(90, 158, 'Vous : côté discontinu', 13)}${car(260, 63, -90, '#7a8796')}${label(260, 28, 'Côté continu : interdit', 13)}`),
+  'fleches-rabattement': () => wrap(360, 180, `<rect width="360" height="180" fill="${GRASS}"/><rect x="0" y="40" width="360" height="100" fill="${ROAD}"/><line x1="0" y1="90" x2="250" y2="90" stroke="${WHITE}" stroke-width="4" stroke-dasharray="26 12"/><line x1="250" y1="90" x2="360" y2="90" stroke="${WHITE}" stroke-width="4"/><g fill="${WHITE}"><path d="M120 70 l22 -8 v5 h14 v6 h-14 v5 z" transform="rotate(205 140 70)"/><path d="M190 70 l22 -8 v5 h14 v6 h-14 v5 z" transform="rotate(205 210 70)"/></g>${label(180, 165, 'Flèches de rabattement : la ligne va devenir continue', 13)}`),
+  'depassement': () => wrap(360, 200, `${defs}<rect width="360" height="200" fill="${GRASS}"/><rect x="0" y="45" width="360" height="110" fill="${ROAD}"/><line x1="0" y1="100" x2="360" y2="100" stroke="${WHITE}" stroke-width="3" stroke-dasharray="18 14"/>${car(220, 128, 90, '#7a8796')}${car(120, 74, 90, BLUE, '')}${arrow(60, 128, 100, 82)}${arrow(146, 74, 280, 74)}${label(120, 40, 'Vous dépassez par la gauche', 13)}${label(180, 182, 'Avant : vérifier que c’est sans danger, et avertir', 13)}`),
+  'stationnement-passage': () => wrap(360, 200, `<rect width="360" height="200" fill="#d9dde3"/><rect x="0" y="50" width="360" height="110" fill="${ROAD}"/><g fill="${WHITE}">${[0,1,2,3,4,5].map(i => `<rect x="${150 + i * 0}" y="${56 + i * 17}" width="60" height="10"/>`).join('')}</g>${car(180, 125, 90, '#c45a2a', '')}<g stroke="${RED}" stroke-width="10" stroke-linecap="round"><line x1="150" y1="95" x2="210" y2="155"/><line x1="210" y1="95" x2="150" y2="155"/></g>${label(180, 188, 'Sur un passage piéton : très gênant, 135 €', 14)}`),
+  'insertion-autoroute': () => wrap(360, 220, `${defs}<rect width="360" height="220" fill="${GRASS}"/><rect x="0" y="30" width="360" height="110" fill="${ROAD}"/><line x1="0" y1="85" x2="360" y2="85" stroke="${WHITE}" stroke-width="3" stroke-dasharray="20 14"/><path d="M0 214 L90 140 H300 L270 172 H110 L40 220 H0 Z" fill="${ROAD}"/><line x1="96" y1="140" x2="296" y2="140" stroke="${WHITE}" stroke-width="3" stroke-dasharray="10 8"/>${car(250, 112, 90, '#7a8796')}${car(150, 156, 90, BLUE, '')}${arrow(176, 152, 226, 128)}${label(180, 22, 'Sur la bretelle, vous cédez le passage', 13)}${label(205, 200, 'Voie d’accélération', 12, '#1d2a12')}`),
   'eco': () => wrap(360, 200, `<rect width="360" height="200" fill="#e8f3ea"/><path d="M110 150 q-10 -80 80 -100 q20 90 -80 100 z" fill="#2e9d5b"/><path d="M110 150 q40 -40 70 -90" stroke="#1d6b3c" stroke-width="4" fill="none"/>
     ${label(260, 96, 'Levez', 22, '#1d6b3c')}${label(260, 124, 'le pied', 22, '#1d6b3c')}`),
 };
@@ -113,6 +134,43 @@ const SIGNS = {
   ab7: () => wrap(120, 120, AB6(60, 60, 50, true), 'transparent'),
   'disque-a': () => wrap(120, 120, discA(), 'transparent'),
   'sens-interdit': () => wrap(120, 120, noEntry(), 'transparent'),
+
+  // Danger (A)
+  a1a: () => wrap(120, 120, DT(`<path d="M55 96 V78 Q55 62 74 60"/>`), 'transparent'),
+  a1b: () => wrap(120, 120, DT(`<path d="M65 96 V78 Q65 62 46 60"/>`), 'transparent'),
+  a1c: () => wrap(120, 120, DT(`<path d="M52 98 C52 82 70 84 68 70 C66 58 54 62 54 52"/>`), 'transparent'),
+  a2b: () => wrap(120, 120, DTF(`<path d="M34 93 H86 V91 Q60 64 34 91 Z" fill="${INK}"/>`), 'transparent'),
+  a3: () => wrap(120, 120, DT(`<path d="M47 98 V86 L54 76 V56 M73 98 V86 L66 76 V56"/>`), 'transparent'),
+  a13a: () => wrap(120, 120, DTF(`${walker(51, 80, .95)}${walker(69, 84, .75)}`), 'transparent'),
+  a13b: () => wrap(120, 120, DTF(`${walker(60, 78, .95)}<g fill="${INK}"><rect x="40" y="92" width="7" height="4"/><rect x="51" y="92" width="7" height="4"/><rect x="62" y="92" width="7" height="4"/><rect x="73" y="92" width="7" height="4"/></g>`), 'transparent'),
+  a14: () => wrap(120, 120, DTF(`<rect x="55.5" y="54" width="9" height="27" rx="3" fill="${INK}"/><circle cx="60" cy="89" r="5" fill="${INK}"/>`), 'transparent'),
+  a17: () => wrap(120, 120, DTF(`<rect x="51" y="50" width="18" height="46" rx="4" fill="${INK}"/><circle cx="60" cy="58" r="5" fill="${RED}"/><circle cx="60" cy="73" r="5" fill="#f0a400"/><circle cx="60" cy="88" r="5" fill="#21a35a"/>`), 'transparent'),
+  a18: () => wrap(120, 120, DTF(`<g stroke="${INK}" stroke-width="5"><line x1="51" y1="96" x2="51" y2="64"/><line x1="69" y1="52" x2="69" y2="84"/></g>${head(51, 60, 'up', INK, 8)}${head(69, 88, 'down', INK, 8)}`), 'transparent'),
+  a21: () => wrap(120, 120, DTF(bike(60, 80)), 'transparent'),
+  // Interdiction (B), fin d'interdiction
+  b0: () => wrap(120, 120, ban(''), 'transparent'),
+  b2a: () => wrap(120, 120, ban(`<path d="M70 92 V64 Q70 52 58 52 H50" fill="none" stroke="${INK}" stroke-width="9"/>${head(44, 52, 'left', INK, 11)}<line x1="27" y1="27" x2="93" y2="93" stroke="${RED}" stroke-width="9"/>`), 'transparent'),
+  b2c: () => wrap(120, 120, ban(`<path d="M46 92 V56 Q46 40 60 40 Q74 40 74 56 V64" fill="none" stroke="${INK}" stroke-width="8"/>${head(74, 74, 'down', INK, 11)}<line x1="27" y1="27" x2="93" y2="93" stroke="${RED}" stroke-width="9"/>`), 'transparent'),
+  b3: () => wrap(120, 120, ban(`${frontCar(45, 60, RED)}${frontCar(75, 60, INK)}`), 'transparent'),
+  b6a1: () => wrap(120, 120, ring(BLUE, RED) + `<clipPath id="b6c"><circle cx="60" cy="60" r="40"/></clipPath><line x1="25" y1="25" x2="95" y2="95" stroke="${RED}" stroke-width="10" clip-path="url(#b6c)"/>`, 'transparent'),
+  b6d: () => wrap(120, 120, ring(BLUE, RED) + `<clipPath id="b6d"><circle cx="60" cy="60" r="40"/></clipPath><g stroke="${RED}" stroke-width="10" clip-path="url(#b6d)"><line x1="25" y1="25" x2="95" y2="95"/><line x1="95" y1="25" x2="25" y2="95"/></g>`, 'transparent'),
+  b31: () => wrap(120, 120, finSign(''), 'transparent'),
+  b33: () => wrap(120, 120, finSign(`<text x="60" y="76" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="42" fill="#8a9099">70</text>`), 'transparent'),
+  b34: () => wrap(120, 120, finSign(`<g opacity=".55">${frontCar(45, 60, '#555')}${frontCar(75, 60, '#555')}</g>`), 'transparent'),
+  // Obligation (B21, B25) et indication (C)
+  b21a1: () => wrap(120, 120, blueDisc(`<line x1="38" y1="38" x2="74" y2="74" stroke="${WHITE}" stroke-width="10"/><polygon points="86,86 62,82 82,62" fill="${WHITE}"/>`), 'transparent'),
+  b21c1: () => wrap(120, 120, blueDisc(`<path d="M50 92 V58 H72" fill="none" stroke="${WHITE}" stroke-width="10" stroke-linejoin="miter"/>${head(80, 58, 'right', WHITE, 12)}`), 'transparent'),
+  b25: () => wrap(120, 120, blueDisc(`<text x="60" y="76" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="44" fill="${WHITE}">30</text>`), 'transparent'),
+  c1a: () => wrap(120, 120, blueSq(`<text x="60" y="88" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="72" fill="${WHITE}">P</text>`), 'transparent'),
+  c12: () => wrap(120, 120, blueSq(`<rect x="53" y="44" width="14" height="52" fill="${WHITE}"/>${head(60, 38, 'up', WHITE, 17)}`), 'transparent'),
+  c13a: () => wrap(120, 120, blueSq(`<rect x="51" y="44" width="18" height="54" fill="${WHITE}"/><rect x="34" y="28" width="52" height="16" fill="${RED}"/>`), 'transparent'),
+  c20a: () => wrap(120, 120, blueSq(`<polygon points="60,22 98,92 22,92" fill="${WHITE}"/>${walker(60, 74, .9)}<g fill="${INK}"><rect x="40" y="85" width="7" height="4"/><rect x="51" y="85" width="7" height="4"/><rect x="62" y="85" width="7" height="4"/><rect x="73" y="85" width="7" height="4"/></g>`), 'transparent'),
+  c207: () => wrap(120, 120, blueSq(`<path d="M30 100 L52 50 H68 L90 100 Z" fill="${WHITE}"/><line x1="60" y1="56" x2="60" y2="98" stroke="${BLUE}" stroke-width="4" stroke-dasharray="8 6"/><path d="M24 46 Q60 22 96 46" fill="none" stroke="${WHITE}" stroke-width="7"/><rect x="24" y="44" width="72" height="6" fill="${WHITE}"/>`), 'transparent'),
+  // Feux de circulation
+  'feu-rouge': () => wrap(120, 120, lightBox('r'), 'transparent'),
+  'feu-jaune': () => wrap(120, 120, lightBox('o'), 'transparent'),
+  'feu-vert': () => wrap(120, 120, lightBox('v'), 'transparent'),
+  'feu-jaune-clignotant': () => wrap(120, 120, lightBox('o', true), 'transparent'),
 };
 
 // Clés : 'scene:priorite-droite', 'sign:stop', 'speed:80'

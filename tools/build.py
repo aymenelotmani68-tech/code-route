@@ -42,8 +42,12 @@ for l in C.LESSONS:
         if r not in C.RULES: err(f'leçon {l["id"]} : règle inconnue {r}')
     for b in l['blocks']:
         if b['t'] == 'fig' and not media_ok(b['media']): err(f'leçon {l["id"]} : illustration inconnue {b["media"]}')
+        if b['t'] == 'signs':
+            for m, cap in b['items']:
+                if not media_ok(m): err(f'leçon {l["id"]} : panneau inconnu {m}')
+                if not cap: err(f'leçon {l["id"]} : légende manquante pour {m}')
         if b['t'] == 'table' and any(len(row) != len(b['head']) for row in b['rows']): err(f'leçon {l["id"]} : tableau mal formé')
-    lessons[l['id']] = dict(l, quiz=[])
+    lessons[l['id']] = dict(l, quiz=[], num=len(lessons) + 1)
 
 LETTERS = 'ABCD'
 questions = []

@@ -26,7 +26,7 @@ SOURCES = {
 
 THEMES = [
     dict(id='circulation', name='Dispositions légales de circulation', short='Circulation', desc='Priorités, vitesses, intersections : les règles qui organisent la circulation.',
-         planned=['Croisement et dépassement', 'Feux tricolores et agents de circulation', 'Autoroute : entrer, circuler, sortir', 'Arrêt et stationnement']),
+         planned=[]),
     dict(id='conducteur', name='Le conducteur', short='Conducteur', desc='Alcool, téléphone, fatigue : ce qui diminue tes capacités au volant.',
          planned=['Drogues et médicaments', 'Temps de réaction et distance d’arrêt', 'Champ de vision et vitesse']),
     dict(id='route', name='La route', short='Route', desc='Adapter sa conduite à la route : distances, visibilité, conditions difficiles.',
@@ -684,3 +684,21 @@ Q('feux', 'feux', 'Les feux de croisement doivent éclairer la route :', [
     B('Uniquement en agglomération', 'La règle vaut partout : éclairer au moins 30 m sans éblouir.')], d=2)
 
 META = dict(assistantUrl='https://claude.ai/artifact/SdgxZJYr29RvhmV1dVbBYP')
+
+# ---------- Étapes du parcours complet ----------
+import content_etape1
+content_etape1.load(globals())
+
+# Ordre du parcours (comme un cours suivi de A à Z) ; les leçons non listées vont à la fin de leur thème
+PARCOURS = ['panneaux-formes', 'panneaux-danger', 'panneaux-interdiction', 'panneaux-obligation', 'marquages', 'feux-agents',
+            'priorites', 'vitesses', 'placement', 'depassement', 'stationnement', 'autoroute',
+            'alcool-taux', 'alcool-corps', 'telephone', 'fatigue',
+            'distances',
+            'pietons', 'deux-roues', 'prioritaires',
+            'probatoire', 'sanctions', 'examen',
+            'urgence',
+            'panne',
+            'ceinture', 'feux']
+_theme_order = [t['id'] for t in THEMES]
+LESSONS.sort(key=lambda l: (_theme_order.index(l['theme']), PARCOURS.index(l['id']) if l['id'] in PARCOURS else 999))
+

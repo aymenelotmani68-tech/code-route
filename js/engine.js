@@ -117,10 +117,8 @@ export function daysToExam() {
 
 // ---------- Leçons ----------
 export function nextLessonToLearn() {
-  const weak = weakThemes(10).map(w => w.t.id);
-  const order = [...weak, ...C.themes.map(t => t.id)];
-  for (const th of order) for (const l of idx.lessonsByTheme[th] || []) if (!state.lessons[l.id]?.passed) return l;
-  return null;
+  // Comme un cours suivi de A à Z : la première leçon du parcours qui n'est pas encore validée
+  return C.lessons.find(l => !state.lessons[l.id]?.passed) || null;
 }
 export function lessonToReview() {
   const done = Object.entries(state.lessons).filter(([id, s]) => s.passed && idx.lesson[id]);

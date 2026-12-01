@@ -1,5 +1,5 @@
 // Mode hors connexion : tous les fichiers de l'appli sont gardés sur le téléphone. Fichier généré par tools/build.py.
-const CACHE = 'feu-vert-10cc89eeae';
+const CACHE = 'feu-vert-fb802ed405';
 const FILES = ["./", "index.html", "manifest.webmanifest", "css/app.css", "js/app.js", "data/content.json", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png"];
 self.addEventListener('install', e => {
   // cache: 'reload' : on récupère les fichiers à jour sur le serveur, jamais une ancienne copie du navigateur

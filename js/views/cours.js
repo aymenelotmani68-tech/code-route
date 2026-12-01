@@ -1,7 +1,7 @@
 // Cours : les 10 thèmes officiels, leurs leçons, et la lecture d'une leçon.
 import { h, icon, svgNode, toast } from '../ui.js';
 import { media } from '../media.js';
-import { C, idx, themeMastery } from '../engine.js';
+import { C, idx, themeMastery, nextLessonToLearn } from '../engine.js';
 import { state, save } from '../store.js';
 import { setTabs, go } from '../main.js';
 import { practiceView, sourceLine } from './quiz.js';
@@ -27,20 +27,32 @@ export function themeBadge(id) {
   return svgNode(`<svg class="theme-badge" viewBox="0 0 48 48" aria-hidden="true">${shape}${GLYPH[id] || ''}</svg>`);
 }
 
+// Une ligne de leçon : numéro dans le parcours (ou coche si validée), titre, durée
+function lessonRow(l) {
+  const st = state.lessons[l.id];
+  return h('a', { class: 'lesson-row', href: `#/lecon/${l.id}` },
+    h('span', { class: 'state num' + (st?.passed ? ' ok' : '') }, st?.passed ? icon('check') : String(l.num)),
+    h('span', { class: 'grow' }, h('b', { style: { display: 'block' } }, l.title), h('span', { class: 'small muted' }, `Leçon ${l.num} · ${l.minutes} min · ${l.quiz.length} questions`)),
+    icon('chev'));
+}
+
 export function coursView() {
   setTabs(true);
-  const v = h('div', { class: 'view' }, h('div', { class: 'top' }, h('h1', null, 'Cours')),
-    h('p', { class: 'muted small' }, 'Les 10 thèmes de l’épreuve théorique du code. Chaque leçon se termine par un quiz de validation.'));
-  const list = h('div', { class: 'stack' });
+  const total = C.lessons.length, done = C.lessons.filter(l => state.lessons[l.id]?.passed).length;
+  const next = nextLessonToLearn();
+  const v = h('div', { class: 'view' }, h('div', { class: 'top' }, h('h1', null, 'Cours')));
+  v.append(h('div', { class: 'card' },
+    h('div', { class: 'row small' }, h('span', { class: 'grow' }, 'Mon parcours'), h('b', { class: 'num' }, `${done} / ${total} leçons validées`)),
+    h('div', { class: 'lane green', style: { marginTop: '8px' } }, h('i', { style: { width: `${total ? 100 * done / total : 0}%` } })),
+    next ? h('a', { class: 'btn block', href: `#/lecon/${next.id}`, style: { marginTop: '14px' } }, icon('play'), `Continuer : leçon ${next.num}`) : h('p', { class: 'small', style: { margin: '12px 0 0' } }, 'Toutes les leçons sont validées. Entraîne-toi avec les examens blancs.'),
+    next ? h('div', { class: 'small muted', style: { marginTop: '8px', textAlign: 'center' } }, next.title) : null));
   for (const t of C.themes) {
     const ls = idx.lessonsByTheme[t.id] || [];
     const passed = ls.filter(l => state.lessons[l.id]?.passed).length;
-    const m = themeMastery(t.id);
-    list.append(h('a', { class: 'card link', href: `#/theme/${t.id}` }, h('div', { class: 'theme-row' }, themeBadge(t.id),
-      h('div', { class: 'grow' }, h('h3', null, t.name), h('div', { class: 'small muted' }, ls.length ? `${passed} leçon${passed > 1 ? 's' : ''} validée${passed > 1 ? 's' : ''} sur ${ls.length} · ${m.total} questions` : 'Leçons en préparation'),
-        ls.length ? h('div', { class: 'lane green', style: { marginTop: '8px' } }, h('i', { style: { width: `${ls.length ? 100 * passed / ls.length : 0}%` } })) : null), icon('chev'))));
+    v.append(h('a', { class: 'theme-head', href: `#/theme/${t.id}` }, themeBadge(t.id),
+      h('div', { class: 'grow' }, h('h2', null, t.name), h('div', { class: 'small muted' }, ls.length ? `${passed} sur ${ls.length} validée${passed > 1 ? 's' : ''}` : 'Leçons à venir')), icon('chev')));
+    if (ls.length) { const c = h('div', { class: 'card tight' }); ls.forEach(l => c.append(lessonRow(l))); v.append(c); }
   }
-  v.append(list);
   return v;
 }
 
@@ -56,12 +68,12 @@ export function themeView(id) {
   if (ls.length) {
     v.append(h('h2', null, 'Leçons'));
     const c = h('div', { class: 'card tight' });
-    ls.forEach(l => { const st = state.lessons[l.id]; c.append(h('a', { class: 'lesson-row', href: `#/lecon/${l.id}` }, h('span', { class: 'state' + (st?.passed ? ' ok' : '') }, st?.passed ? icon('check') : ''), h('span', { class: 'grow' }, h('b', { style: { display: 'block' } }, l.title), h('span', { class: 'small muted' }, `${l.minutes} min · ${l.quiz.length} questions`)), icon('chev'))); });
+    ls.forEach(l => c.append(lessonRow(l)));
     v.append(c);
   }
   if (t.planned?.length) {
-    v.append(h('h2', null, 'Bientôt dans ce thème'));
-    const p = h('div', { class: 'card tight' }, h('p', { class: 'tiny', style: { margin: '2px 0 4px' } }, 'Leçons en cours de rédaction et de vérification. Elles apparaîtront ici dès qu’elles seront prêtes.'));
+    v.append(h('h2', null, 'Prochaines leçons'));
+    const p = h('div', { class: 'card tight' }, h('p', { class: 'tiny', style: { margin: '2px 0 4px' } }, 'En cours d’écriture et de vérification sur les textes officiels : elles arrivent dans les prochaines mises à jour.'));
     t.planned.forEach(x => p.append(h('div', { class: 'planned' }, icon('lesson'), x)));
     v.append(p);
   }
@@ -77,6 +89,7 @@ function renderBlock(b) {
     case 'warn': return h('div', { class: 'callout warn' }, h('div', { class: 't' }, icon('warn'), b.title || 'Piège classique'), h('div', null, b.x));
     case 'ex': return h('div', { class: 'callout ex' }, h('div', { class: 't' }, b.title || 'Exemple'), h('div', null, b.x));
     case 'fig': return h('figure', { class: 'figure', style: { margin: '12px 0' } }, svgNode(media(b.media)), b.caption ? h('figcaption', null, b.caption) : null);
+    case 'signs': return h('div', { class: 'signs' }, b.items.map(([m, cap]) => h('figure', null, svgNode(media(m)), h('figcaption', null, cap))));
     case 'table': return h('div', { style: { overflowX: 'auto', margin: '12px 0' } }, h('table', { class: 'tbl' }, h('thead', null, h('tr', null, b.head.map(x => h('th', null, x)))), h('tbody', null, b.rows.map(r => h('tr', null, r.map(x => h('td', null, x)))))));
     default: return null;
   }
@@ -87,7 +100,7 @@ export function lessonView(id) {
   setTabs(true);
   const st = state.lessons[id] || {};
   if (!st.read) { st.read = Date.now(); state.lessons[id] = st; save('lessons'); }
-  const v = h('div', { class: 'view lesson-body' }, h('div', { class: 'top' }, h('button', { class: 'back', 'aria-label': 'Retour', onclick: () => go(`#/theme/${l.theme}`) }, icon('back')), h('div', { class: 'grow' }, h('div', { class: 'tiny' }, idx.theme[l.theme]?.name), h('h1', { style: { fontSize: '24px' } }, l.title))));
+  const v = h('div', { class: 'view lesson-body' }, h('div', { class: 'top' }, h('button', { class: 'back', 'aria-label': 'Retour', onclick: () => go(`#/theme/${l.theme}`) }, icon('back')), h('div', { class: 'grow' }, h('div', { class: 'tiny' }, `Leçon ${l.num} · ${idx.theme[l.theme]?.name || ''}`), h('h1', { style: { fontSize: '24px' } }, l.title))));
   if (st.passed) v.append(h('div', { class: 'chip green' }, icon('check'), 'Leçon validée'));
   l.blocks.forEach(b => { const el = renderBlock(b); if (el) v.append(el); });
   const srcIds = [...new Set((l.rules || []).map(r => C.rules[r]?.source).filter(Boolean))];
@@ -95,6 +108,10 @@ export function lessonView(id) {
   v.append(h('div', { class: 'stack', style: { marginTop: '18px' } },
     h('button', { class: 'btn green block', onclick: () => startLessonQuiz(l) }, icon('play'), st.passed ? 'Refaire le quiz de la leçon' : `Valider la leçon (${l.quiz.length} questions)`),
     h('p', { class: 'tiny', style: { textAlign: 'center' } }, 'La leçon est validée à partir de 80 % de bonnes réponses.')));
+  const i = C.lessons.indexOf(l), prev = C.lessons[i - 1], nxt = C.lessons[i + 1];
+  v.append(h('div', { class: 'grid2', style: { marginTop: '14px' } },
+    prev ? h('a', { class: 'btn ghost', href: `#/lecon/${prev.id}` }, icon('back'), `Leçon ${prev.num}`) : h('span'),
+    nxt ? h('a', { class: 'btn ghost', href: `#/lecon/${nxt.id}` }, `Leçon ${nxt.num}`, icon('chev')) : h('span')));
   return v;
 }
 
@@ -107,7 +124,8 @@ function startLessonQuiz(l) {
       if (pass) { if (st.passed) st.reviewed = Date.now(); else st.passed = Date.now(); }
       state.lessons[l.id] = st; save('lessons');
       toast(pass ? `Leçon validée : ${ok}/${results.length}` : `${ok}/${results.length} : relis la leçon et réessaie`);
-      go(pass ? `#/theme/${l.theme}` : `#/lecon/${l.id}`);
+      const nxt = C.lessons[C.lessons.indexOf(l) + 1];
+      go(pass ? (nxt ? `#/lecon/${nxt.id}` : '#/cours') : `#/lecon/${l.id}`);
     }
   });
   document.getElementById('app').replaceChildren(view);
