@@ -8,7 +8,7 @@ import { practiceView, examView, resultView } from './views/quiz.js';
 import { examensView, erreursView, flashView } from './views/examens.js';
 import { profilView, onboardingView, installView, sourcesView } from './views/profil.js';
 
-export const VERSION = '1.0.1';
+export const VERSION = '1.1.0';
 const app = document.getElementById('app');
 const tabbar = document.getElementById('tabbar');
 const TABS = [['accueil', 'home', 'Accueil'], ['cours', 'book', 'Cours'], ['examens', 'timer', 'Examens'], ['erreurs', 'warn', 'Mes erreurs'], ['profil', 'user', 'Profil']];

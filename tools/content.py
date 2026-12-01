@@ -38,13 +38,13 @@ THEMES = [
     dict(id='secours', name='Les notions de premiers secours', short='Premiers secours', desc='Protéger, alerter, secourir : réagir face à un accident.',
          planned=[]),
     dict(id='vehicule', name='Précautions en quittant le véhicule', short='Quitter le véhicule', desc='Panne, accident, stationnement : sortir du véhicule en sécurité.',
-         planned=['Ouvrir sa portière sans danger', 'Stationner en sécurité']),
-    dict(id='mecanique', name='Éléments mécaniques liés à la sécurité', short='Mécanique', desc='Pneus, freins, voyants : l’entretien qui compte pour ta sécurité.',
-         planned=['Pneus et pression', 'Freinage', 'Voyants du tableau de bord', 'Entretien courant']),
-    dict(id='environnement', name='Le véhicule et l’environnement', short='Environnement', desc='Éco-conduite, pollution et bruit.',
-         planned=['Éco-conduite', 'Vignettes Crit’Air et zones à faibles émissions']),
-    dict(id='securite', name='Équipements de sécurité des véhicules', short='Équipements', desc='Ceinture, sièges enfants, éclairage : les équipements qui protègent.',
-         planned=['Airbags et appuie-têtes', 'Aides à la conduite']),
+         planned=[]),
+    dict(id='mecanique', name='Éléments mécaniques liés à la sécurité', short='Mécanique', desc='Pneus, freins, éclairage : l’entretien qui compte pour ta sécurité.',
+         planned=['Voyants du tableau de bord']),
+    dict(id='environnement', name='Le véhicule et l’environnement', short='Environnement', desc='Éco-conduite, vignette Crit’Air et zones à faibles émissions.',
+         planned=[]),
+    dict(id='securite', name='Équipements de sécurité des véhicules', short='Équipements', desc='Ceinture, sièges enfants, éclairage, aides à la conduite : les équipements qui protègent.',
+         planned=['Airbags et appuie-têtes']),
 ]
 
 RULES = {}
@@ -692,6 +692,8 @@ import content_etape2
 content_etape2.load(globals())
 import content_etape3
 content_etape3.load(globals())
+import content_etape4
+content_etape4.load(globals())
 
 # Ordre du parcours (comme un cours suivi de A à Z) ; les leçons non listées vont à la fin de leur thème
 PARCOURS = ['panneaux-formes', 'panneaux-danger', 'panneaux-interdiction', 'panneaux-obligation', 'marquages', 'feux-agents',
@@ -701,8 +703,10 @@ PARCOURS = ['panneaux-formes', 'panneaux-danger', 'panneaux-interdiction', 'pann
             'pietons', 'deux-roues', 'bus-tram', 'prioritaires', 'edpm',
             'examen', 'probatoire', 'sanctions', 'permis-points', 'documents', 'constat',
             'proteger-alerter', 'urgence', 'gestes',
-            'panne',
-            'ceinture', 'feux']
+            'panne', 'quitter-vehicule',
+            'pneus', 'entretien',
+            'eco-conduite', 'critair',
+            'ceinture', 'feux', 'aides-conduite']
 _theme_order = [t['id'] for t in THEMES]
 LESSONS.sort(key=lambda l: (_theme_order.index(l['theme']), PARCOURS.index(l['id']) if l['id'] in PARCOURS else 999))
 

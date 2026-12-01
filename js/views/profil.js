@@ -121,6 +121,7 @@ export function profilView() {
     h('ul', { class: 'small muted', style: { margin: '6px 0 0', paddingLeft: '18px' } },
       h('li', null, 'Les notifications de rappel : sur iPhone, elles demandent un serveur d’envoi que l’appli n’a pas.'),
       h('li', null, 'Les vraies vidéos de circulation : les situations sont dessinées.'),
+      h('li', null, 'Deux leçons du programme : les voyants du tableau de bord, et les airbags et appuie-têtes. Elles attendent une source officielle vérifiable.'),
       h('li', null, `La banque de questions complète : ${C.questions.length} questions vérifiées pour l’instant, d’autres arrivent thème par thème.`))));
 
   v.append(h('p', { class: 'tiny', style: { textAlign: 'center', marginTop: '18px' } }, `Feu vert ${VERSION} · appli d’entraînement indépendante, sans lien avec l’État ni les centres d’examen. Questions originales, rédigées d’après les textes officiels.`),

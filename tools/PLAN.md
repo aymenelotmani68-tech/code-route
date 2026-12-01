@@ -13,13 +13,13 @@ Route : 19 Distances ✔ · 20 Nuit ✔ · 21 Pluie, brouillard, neige ✔ · 22
 Usagers : 25 Piétons ✔ · 26 Deux-roues ✔ · 27 Bus, tramways et poids lourds ✔ · 28 Prioritaires ✔ · 29 Trottinettes (EDPM) ✔
 Réglementation : 30 Examen ✔ · 31 Probatoire ✔ · 32 Sanctions ✔ · 33 Récupérer ses points ✔ · 34 Papiers et contrôle technique ✔ · 35 Constat amiable ✔
 Secours : 36 Protéger, alerter, secourir ✔ · 37 Alerter les secours (complétée) ✔ · 38 Gestes qui sauvent ✔
-Véhicule : 39 Gilet et triangle ✔ · 40 Descendre et stationner en sécurité
-Mécanique : 41 Pneus · 42 Freins et éclairage · 43 Voyants · 44 Entretien
-Environnement : 45 Éco-conduite · 46 Crit'Air et ZFE
-Équipements : 47 Ceinture et enfants ✔ · 48 Feux ✔ · 49 Airbags et appuie-tête · 50 Aides à la conduite
+Véhicule : 39 Panne ou accident : gilet et triangle ✔ · 40 Descendre et stationner en sécurité ✔
+Mécanique : 41 Pneus ✔ · 42 Entretien : niveaux, freins, éclairage ✔ · Voyants (pas de source officielle vérifiable trouvée : non écrit)
+Environnement : 43 Éco-conduite ✔ · 44 Crit’Air et ZFE ✔
+Équipements : 45 Ceinture et enfants ✔ · 46 Feux ✔ · 47 Aides à la conduite ✔ · Airbags et appuie-tête (pas de source officielle vérifiable trouvée : non écrit ; l’airbag passager est traité dans la leçon 45)
 
 ## Étapes
 1. Signalisation + circulation (leçons 1–6, 9–12) + parcours ordonné dans l'appli
 2. Conducteur + route (15, 18, 20–24)
 3. Usagers + réglementation + secours (27, 29, 33–38) ✔
-4. Véhicule, mécanique, environnement, équipements (40–46, 49, 50)
+4. Véhicule, mécanique, environnement, équipements (40–44, 47) ✔
