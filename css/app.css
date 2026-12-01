@@ -306,3 +306,7 @@ body.has-fab #app.no-tabs { padding-bottom: calc(var(--safe-b) + 96px); }
 .step .n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; font-weight: 750; font-size: 14px; }
 
 .card.link.row { display: flex; }
+
+/* Écran d'erreur de démarrage */
+.boot-fail { margin-top: 12dvh; }
+.boot-err { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12.5px; color: var(--text-2); background: var(--surface-2); padding: 10px 12px; border-radius: 10px; margin: 10px 0 14px; }

@@ -14,13 +14,36 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/app.css?v=b1a75cfc6a">
 </head>
 <body>
 <div id="app"><div class="boot"><div class="boot-light"></div></div></div>
 <nav id="tabbar" aria-label="Navigation principale" hidden></nav>
 <div id="sheet-root"></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<script type="module" src="js/main.js"></script>
+<script>
+// Filet de sécurité : si l'appli ne démarre pas, on affiche l'erreur au lieu de rester sur l'écran de chargement.
+(function () {
+  var done = false;
+  function fail(msg) {
+    if (window.__fvBooted || done) return; done = true;
+    var app = document.getElementById('app');
+    app.innerHTML = '<div class="card boot-fail"><h3>Feu vert n’a pas pu démarrer</h3><p class="muted small">Réessaie. Si ça recommence, touche « Réinitialiser » : tes réponses et tes examens sont gardés.</p><pre class="boot-err"></pre><div class="stack"><button class="btn block" id="fv-retry">Réessayer</button><button class="btn ghost block" id="fv-reset">Réinitialiser l’appli</button></div></div>';
+    app.querySelector('.boot-err').textContent = msg;
+    document.getElementById('fv-retry').onclick = function () { location.reload(); };
+    document.getElementById('fv-reset').onclick = function () {
+      var jobs = [];
+      if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) jobs.push(navigator.serviceWorker.getRegistrations().then(function (rs) { return Promise.all(rs.map(function (r) { return r.unregister(); })); }));
+      if (window.caches) jobs.push(caches.keys().then(function (ks) { return Promise.all(ks.map(function (k) { return caches.delete(k); })); }));
+      Promise.all(jobs).catch(function () {}).then(function () { location.reload(); });
+    };
+  }
+  window.__fvFail = fail;
+  addEventListener('error', function (e) { if (e.message) fail(e.message + (e.filename ? ' (' + e.filename.split('/').pop() + ', ligne ' + e.lineno + ')' : '')); });
+  addEventListener('unhandledrejection', function (e) { var r = e.reason; fail('Erreur : ' + (r && (r.message || r))); });
+  setTimeout(function () { fail('Le démarrage a dépassé 12 secondes (étape : ' + (window.__fvStep || 'chargement du programme') + ').'); }, 12000);
+})();
+</script>
+<script type="module" src="js/app.js?v=b1a75cfc6a" onerror="window.__fvFail && window.__fvFail('Le programme de l’appli n’a pas pu se charger. Vérifie ta connexion.')"></script>
 </body>
 </html>

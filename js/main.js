@@ -1,6 +1,6 @@
 // Point d'entrée : démarrage, navigation par onglets, assistant, mode hors connexion.
 import { h, icon, openSheet, toast } from './ui.js';
-import { state, openStore } from './store.js';
+import { state, openStore, storageReady } from './store.js';
 import { C, initContent, dueErrors, isCorrect } from './engine.js';
 import { homeView } from './views/home.js';
 import { coursView, themeView, lessonView } from './views/cours.js';
@@ -8,7 +8,7 @@ import { practiceView, examView, resultView } from './views/quiz.js';
 import { examensView, erreursView, flashView } from './views/examens.js';
 import { profilView, onboardingView, installView, sourcesView } from './views/profil.js';
 
-export const VERSION = '1.0.0';
+export const VERSION = '1.0.1';
 const app = document.getElementById('app');
 const tabbar = document.getElementById('tabbar');
 const TABS = [['accueil', 'home', 'Accueil'], ['cours', 'book', 'Cours'], ['examens', 'timer', 'Examens'], ['erreurs', 'warn', 'Mes erreurs'], ['profil', 'user', 'Profil']];
@@ -128,20 +128,26 @@ function show(view, group) {
 
 // ---------- Démarrage ----------
 async function boot() {
+  window.__fvStep = 'ouverture de la sauvegarde';
   await openStore();
   applyTheme();
+  window.__fvStep = 'chargement des cours';
   try {
-    const res = await fetch('data/content.json');
+    const res = await fetch('data/content.json', { cache: 'no-cache' });
     if (!res.ok) throw new Error(res.status);
     initContent(await res.json());
   } catch (e) {
+    window.__fvBooted = true;
     app.replaceChildren(h('div', { class: 'card empty' }, h('h3', null, 'Les cours n’ont pas pu se charger'), h('p', null, 'Vérifie ta connexion, puis rouvre l’appli. Une fois chargée une première fois, elle marche hors connexion.'), h('button', { class: 'btn', onclick: () => location.reload() }, 'Réessayer')));
     return;
   }
+  window.__fvStep = 'affichage';
   buildTabs();
   addEventListener('hashchange', route);
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
   route();
+  window.__fvBooted = true;
+  if (!storageReady()) toast('Sauvegarde indisponible : ta progression ne sera pas gardée cette fois');
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     const hadController = !!navigator.serviceWorker.controller;   // premier lancement : pas de message de mise à jour
     navigator.serviceWorker.register('sw.js').then(reg => {

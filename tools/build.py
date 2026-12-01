@@ -95,9 +95,35 @@ out = ROOT / 'data' / 'content.json'
 out.parent.mkdir(exist_ok=True)
 out.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')))
 
+# ---------- js/app.js : un seul fichier, pour que le téléphone ne mélange jamais deux versions ----------
+ORDER = ['js/ui.js', 'js/store.js', 'js/media.js', 'js/engine.js', 'js/views/home.js', 'js/views/cours.js',
+         'js/views/quiz.js', 'js/views/examens.js', 'js/views/profil.js', 'js/main.js']
+found = sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'js').rglob('*.js') if p.name != 'app.js')
+if sorted(ORDER) != found: print('ERREUR : modules non listés dans ORDER', set(found) ^ set(ORDER)); sys.exit(1)
+parts = []
+for f in ORDER:
+    src = (ROOT / f).read_text()
+    src = re.sub(r'^import [^;]+;[ \t]*$', '', src, flags=re.M)
+    src = re.sub(r'^export (?=(?:async )?function |const |let )', '', src, flags=re.M)
+    if re.search(r'^\s*(import|export)\b', src, re.M): print(f'ERREUR : import/export restant dans {f}'); sys.exit(1)
+    parts.append(f'// ----- {f} -----\n{src.strip()}\n')
+bundle = '// Fichier généré par tools/build.py à partir des modules de js/. Ne pas modifier à la main.\n' + '\n'.join(parts)
+(ROOT / 'js' / 'app.js').write_text(bundle)
+import subprocess, tempfile
+with tempfile.NamedTemporaryFile('w', suffix='.mjs', delete=False) as t: t.write(bundle)
+chk = subprocess.run(['node', '--check', t.name], capture_output=True, text=True)
+if chk.returncode: print('ERREUR de syntaxe dans js/app.js :\n' + chk.stderr[-1500:]); sys.exit(1)
+
+# Numéro de version dans index.html (script et feuille de style)
+h1 = hashlib.sha256()
+for f in ['js/app.js', 'css/app.css', 'data/content.json']: h1.update((ROOT / f).read_bytes())
+v = h1.hexdigest()[:10]
+index = (ROOT / 'index.html').read_text()
+index = re.sub(r'(js/app\.js|css/app\.css)\?v=[0-9a-z]+', lambda m: f'{m.group(1)}?v={v}', index)
+(ROOT / 'index.html').write_text(index)
+
 # ---------- sw.js ----------
-files = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'data/content.json']
-files += sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'js').rglob('*.js'))
+files = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css', 'js/app.js', 'data/content.json']
 files += sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'icons').glob('*.png'))
 h = hashlib.sha256()
 for f in files[1:]: h.update((ROOT / f).read_bytes())
@@ -105,17 +131,21 @@ version = h.hexdigest()[:10]
 sw = f"""// Mode hors connexion : tous les fichiers de l'appli sont gardés sur le téléphone. Fichier généré par tools/build.py.
 const CACHE = 'feu-vert-{version}';
 const FILES = {json.dumps(files)};
-self.addEventListener('install', e => {{ e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); }});
+self.addEventListener('install', e => {{
+  // cache: 'reload' : on récupère les fichiers à jour sur le serveur, jamais une ancienne copie du navigateur
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(u => new Request(u, {{ cache: 'reload' }})))).then(() => self.skipWaiting()));
+}});
 self.addEventListener('activate', e => {{
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('feu-vert-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
 }});
 self.addEventListener('fetch', e => {{
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  e.respondWith(caches.match(req, {{ ignoreSearch: true }}).then(hit => hit || fetch(req).then(res => {{
-    if (res.ok) {{ const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }}
+  // On ne lit que le cache de cette version : jamais de mélange avec une version précédente
+  e.respondWith(caches.open(CACHE).then(c => c.match(req, {{ ignoreSearch: true }}).then(hit => hit || fetch(req).then(res => {{
+    if (res.ok) c.put(req, res.clone());
     return res;
-  }}).catch(() => req.mode === 'navigate' ? caches.match('./') : Response.error())));
+  }}).catch(() => req.mode === 'navigate' ? c.match('./') : Response.error()))));
 }});
 """
 (ROOT / 'sw.js').write_text(sw)
