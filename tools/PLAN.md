@@ -10,9 +10,9 @@ Circulation : 1 Formes et couleurs des panneaux ✔ · 2 Panneaux de danger ✔ 
 9 Placement et changements de direction ✔ · 10 Croisement et dépassement ✔ · 11 Arrêt et stationnement ✔ · 12 Autoroute ✔
 Conducteur : 13 Alcool taux ✔ · 14 Alcool corps ✔ · 15 Drogues et médicaments ✔ · 16 Téléphone ✔ · 17 Fatigue ✔ · 18 Réaction et distance d'arrêt ✔
 Route : 19 Distances ✔ · 20 Nuit ✔ · 21 Pluie, brouillard, neige ✔ · 22 Montagne ✔ · 23 Tunnels ✔ · 24 Passages à niveau ✔
-Usagers : 25 Piétons ✔ · 26 Deux-roues ✔ · 27 Poids lourds, bus, tramways · 28 Prioritaires ✔ · 29 Trottinettes (EDPM)
-Réglementation : 30 Permis à points · 31 Probatoire ✔ · 32 Documents et contrôle technique · 33 Constat amiable · 34 Examen ✔ · 35 Sanctions ✔
-Secours : 36 Protéger, alerter, secourir · 37 Numéros ✔ · 38 Gestes qui sauvent
+Usagers : 25 Piétons ✔ · 26 Deux-roues ✔ · 27 Bus, tramways et poids lourds ✔ · 28 Prioritaires ✔ · 29 Trottinettes (EDPM) ✔
+Réglementation : 30 Examen ✔ · 31 Probatoire ✔ · 32 Sanctions ✔ · 33 Récupérer ses points ✔ · 34 Papiers et contrôle technique ✔ · 35 Constat amiable ✔
+Secours : 36 Protéger, alerter, secourir ✔ · 37 Alerter les secours (complétée) ✔ · 38 Gestes qui sauvent ✔
 Véhicule : 39 Gilet et triangle ✔ · 40 Descendre et stationner en sécurité
 Mécanique : 41 Pneus · 42 Freins et éclairage · 43 Voyants · 44 Entretien
 Environnement : 45 Éco-conduite · 46 Crit'Air et ZFE
@@ -21,5 +21,5 @@ Environnement : 45 Éco-conduite · 46 Crit'Air et ZFE
 ## Étapes
 1. Signalisation + circulation (leçons 1–6, 9–12) + parcours ordonné dans l'appli
 2. Conducteur + route (15, 18, 20–24)
-3. Usagers + réglementation + secours (27, 29, 30, 32, 33, 36, 38)
+3. Usagers + réglementation + secours (27, 29, 33–38) ✔
 4. Véhicule, mécanique, environnement, équipements (40–46, 49, 50)

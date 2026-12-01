@@ -31,12 +31,12 @@ THEMES = [
          planned=[]),
     dict(id='route', name='La route', short='Route', desc='Adapter sa conduite à la route : distances, visibilité, conditions difficiles.',
          planned=[]),
-    dict(id='usagers', name='Les autres usagers de la route', short='Usagers', desc='Piétons, cyclistes, poids lourds, véhicules prioritaires : partager la route.',
-         planned=['Bus et tramways', 'Motards et trottinettes']),
-    dict(id='divers', name='Réglementation générale et divers', short='Réglementation', desc='Permis probatoire, points, examen : le cadre administratif.',
-         planned=['Documents à présenter lors d’un contrôle', 'Assurance et constat amiable']),
-    dict(id='secours', name='Les notions de premiers secours', short='Premiers secours', desc='Réagir face à un accident et alerter les secours.',
-         planned=['Protéger la zone de l’accident', 'Les gestes qui sauvent']),
+    dict(id='usagers', name='Les autres usagers de la route', short='Usagers', desc='Piétons, cyclistes, bus, tramways, trottinettes, véhicules prioritaires : partager la route.',
+         planned=[]),
+    dict(id='divers', name='Réglementation générale et divers', short='Réglementation', desc='Examen, permis probatoire, points, papiers et constat : le cadre administratif.',
+         planned=[]),
+    dict(id='secours', name='Les notions de premiers secours', short='Premiers secours', desc='Protéger, alerter, secourir : réagir face à un accident.',
+         planned=[]),
     dict(id='vehicule', name='Précautions en quittant le véhicule', short='Quitter le véhicule', desc='Panne, accident, stationnement : sortir du véhicule en sécurité.',
          planned=['Ouvrir sa portière sans danger', 'Stationner en sécurité']),
     dict(id='mecanique', name='Éléments mécaniques liés à la sécurité', short='Mécanique', desc='Pneus, freins, voyants : l’entretien qui compte pour ta sécurité.',
@@ -690,15 +690,17 @@ import content_etape1
 content_etape1.load(globals())
 import content_etape2
 content_etape2.load(globals())
+import content_etape3
+content_etape3.load(globals())
 
 # Ordre du parcours (comme un cours suivi de A à Z) ; les leçons non listées vont à la fin de leur thème
 PARCOURS = ['panneaux-formes', 'panneaux-danger', 'panneaux-interdiction', 'panneaux-obligation', 'marquages', 'feux-agents',
             'priorites', 'vitesses', 'placement', 'depassement', 'stationnement', 'autoroute',
             'alcool-taux', 'alcool-corps', 'drogues', 'telephone', 'fatigue', 'reaction',
             'distances', 'nuit', 'meteo', 'montagne', 'tunnels', 'passages-niveau',
-            'pietons', 'deux-roues', 'prioritaires',
-            'probatoire', 'sanctions', 'examen',
-            'urgence',
+            'pietons', 'deux-roues', 'bus-tram', 'prioritaires', 'edpm',
+            'examen', 'probatoire', 'sanctions', 'permis-points', 'documents', 'constat',
+            'proteger-alerter', 'urgence', 'gestes',
             'panne',
             'ceinture', 'feux']
 _theme_order = [t['id'] for t in THEMES]
