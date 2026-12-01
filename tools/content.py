@@ -28,9 +28,9 @@ THEMES = [
     dict(id='circulation', name='Dispositions légales de circulation', short='Circulation', desc='Priorités, vitesses, intersections : les règles qui organisent la circulation.',
          planned=[]),
     dict(id='conducteur', name='Le conducteur', short='Conducteur', desc='Alcool, téléphone, fatigue : ce qui diminue tes capacités au volant.',
-         planned=['Drogues et médicaments', 'Temps de réaction et distance d’arrêt', 'Champ de vision et vitesse']),
+         planned=[]),
     dict(id='route', name='La route', short='Route', desc='Adapter sa conduite à la route : distances, visibilité, conditions difficiles.',
-         planned=['Conduire de nuit', 'Pluie, neige et verglas', 'Tunnels', 'Passages à niveau']),
+         planned=[]),
     dict(id='usagers', name='Les autres usagers de la route', short='Usagers', desc='Piétons, cyclistes, poids lourds, véhicules prioritaires : partager la route.',
          planned=['Bus et tramways', 'Motards et trottinettes']),
     dict(id='divers', name='Réglementation générale et divers', short='Réglementation', desc='Permis probatoire, points, examen : le cadre administratif.',
@@ -688,12 +688,14 @@ META = dict(assistantUrl='https://claude.ai/artifact/SdgxZJYr29RvhmV1dVbBYP')
 # ---------- Étapes du parcours complet ----------
 import content_etape1
 content_etape1.load(globals())
+import content_etape2
+content_etape2.load(globals())
 
 # Ordre du parcours (comme un cours suivi de A à Z) ; les leçons non listées vont à la fin de leur thème
 PARCOURS = ['panneaux-formes', 'panneaux-danger', 'panneaux-interdiction', 'panneaux-obligation', 'marquages', 'feux-agents',
             'priorites', 'vitesses', 'placement', 'depassement', 'stationnement', 'autoroute',
-            'alcool-taux', 'alcool-corps', 'telephone', 'fatigue',
-            'distances',
+            'alcool-taux', 'alcool-corps', 'drogues', 'telephone', 'fatigue', 'reaction',
+            'distances', 'nuit', 'meteo', 'montagne', 'tunnels', 'passages-niveau',
             'pietons', 'deux-roues', 'prioritaires',
             'probatoire', 'sanctions', 'examen',
             'urgence',

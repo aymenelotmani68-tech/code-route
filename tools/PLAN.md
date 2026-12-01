@@ -8,8 +8,8 @@ Mise en ligne par étapes : build.py → tests Playwright → push main → capt
 Circulation : 1 Formes et couleurs des panneaux ✔ · 2 Panneaux de danger ✔ · 3 Interdiction et fin d'interdiction ✔ ·
 4 Obligation et indication ✔ · 5 Marquages au sol ✔ · 6 Feux et agents ✔ · 7 Priorités ✔ · 8 Vitesses ✔ ·
 9 Placement et changements de direction ✔ · 10 Croisement et dépassement ✔ · 11 Arrêt et stationnement ✔ · 12 Autoroute ✔
-Conducteur : 13 Alcool taux ✔ · 14 Alcool corps ✔ · 15 Drogues et médicaments · 16 Téléphone ✔ · 17 Fatigue ✔ · 18 Réaction et distance d'arrêt
-Route : 19 Distances ✔ · 20 Nuit · 21 Pluie, brouillard, neige · 22 Montagne · 23 Tunnels · 24 Passages à niveau
+Conducteur : 13 Alcool taux ✔ · 14 Alcool corps ✔ · 15 Drogues et médicaments ✔ · 16 Téléphone ✔ · 17 Fatigue ✔ · 18 Réaction et distance d'arrêt ✔
+Route : 19 Distances ✔ · 20 Nuit ✔ · 21 Pluie, brouillard, neige ✔ · 22 Montagne ✔ · 23 Tunnels ✔ · 24 Passages à niveau ✔
 Usagers : 25 Piétons ✔ · 26 Deux-roues ✔ · 27 Poids lourds, bus, tramways · 28 Prioritaires ✔ · 29 Trottinettes (EDPM)
 Réglementation : 30 Permis à points · 31 Probatoire ✔ · 32 Documents et contrôle technique · 33 Constat amiable · 34 Examen ✔ · 35 Sanctions ✔
 Secours : 36 Protéger, alerter, secourir · 37 Numéros ✔ · 38 Gestes qui sauvent
